@@ -445,7 +445,7 @@ def render(spec, out, pool):
     tmp = out + '.html'
     open(tmp, 'w', encoding='utf-8').write(h)
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = p.chromium.launch(executable_path='/opt/pw-browsers/chromium')
         pg = b.new_page(viewport={'width': W, 'height': H})
         pg.goto('file://' + os.path.abspath(tmp))
         pg.wait_for_timeout(600)
